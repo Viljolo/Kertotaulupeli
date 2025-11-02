@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kertotaulupeli</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#2563eb" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Kertotaulupeli</h1>
+    </header>
+
+    <!-- Alkunäkymä -->
+    <section id="start-screen" class="screen active" aria-labelledby="start-title">
+      <h2 id="start-title" class="sr-only">Aloitus</h2>
+      <div class="card">
+        <h3>Valitse kertotaulut</h3>
+        <div id="table-grid" class="table-grid" role="group" aria-label="Kertotaulut">
+          <!-- Täytetään JavaScriptilla 1–10 -->
+        </div>
+        <div class="row gap">
+          <button id="select-all" class="btn secondary" type="button">Valitse kaikki</button>
+          <button id="clear-all" class="btn ghost" type="button">Tyhjennä</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Peliasetukset</h3>
+        <div class="row wrap gap">
+          <div class="setting">
+            <label for="question-count">Kysymysten määrä</label>
+            <select id="question-count">
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="30">30</option>
+              <option value="50">50</option>
+              <option value="infinite">Loputon</option>
+            </select>
+          </div>
+          <div class="setting">
+            <label for="time-limit">Aikaraja</label>
+            <select id="time-limit">
+              <option value="none">Ei aikarajaa</option>
+              <option value="60">60 s</option>
+              <option value="120">120 s</option>
+              <option value="180">180 s</option>
+            </select>
+          </div>
+          <div class="setting">
+            <label for="range-max">Kertoja (toinen luku)</label>
+            <select id="range-max">
+              <option value="10">1–10</option>
+              <option value="12">1–12</option>
+            </select>
+          </div>
+        </div>
+        <div class="row gap">
+          <button id="start-btn" class="btn primary" type="button">Aloita peli</button>
+        </div>
+        <p class="hint">Vinkki: Voit käyttää näppäimistöä tai ruudulla olevaa numeronäppäintä.</p>
+      </div>
+    </section>
+
+    <!-- Pelinäkymä -->
+    <section id="game-screen" class="screen" aria-labelledby="game-title" hidden>
+      <h2 id="game-title" class="sr-only">Peli</h2>
+      <div class="status-bar">
+        <div class="status-item"><span>Oikein:</span> <strong id="score">0</strong></div>
+        <div class="status-item" id="progress-wrap"><span>Kysymys:</span> <strong id="progress">0/0</strong></div>
+        <div class="status-item" id="timer-wrap" hidden><span>Aikaa:</span> <strong id="timer">0</strong></div>
+      </div>
+      <div class="card focus">
+        <div class="problem" aria-live="polite" aria-atomic="true">
+          <span id="a">7</span>
+          <span class="op">×</span>
+          <span id="b">8</span>
+          <span class="op">=</span>
+          <span class="q">?</span>
+        </div>
+
+        <div id="feedback" class="feedback" aria-live="assertive" aria-atomic="true"></div>
+
+        <div id="choices" class="choices" role="group" aria-label="Vastausvaihtoehdot"><!-- JS --></div>
+      </div>
+
+      <div class="row gap">
+        <button id="quit" class="btn ghost" type="button">Lopeta</button>
+        <button id="skip" class="btn secondary" type="button">Ohita</button>
+      </div>
+    </section>
+
+    <!-- Loppunäkymä -->
+    <section id="end-screen" class="screen" aria-labelledby="end-title" hidden>
+      <h2 id="end-title" class="sr-only">Tulokset</h2>
+      <div class="card">
+        <h3>Tulokset</h3>
+        <p><strong id="summary"></strong></p>
+        <ul id="mistakes" class="mistakes" aria-label="Vaikeat kertolaskut"></ul>
+        <div class="row gap">
+          <button id="retry" class="btn primary" type="button">Pelaa uudelleen</button>
+          <button id="practice-hard" class="btn secondary" type="button">Harjoittele vaikeita</button>
+          <button id="to-start" class="btn ghost" type="button">Takaisin alkuun</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <script src="app.js"></script>
+  
+</body>
+</html>
